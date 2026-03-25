@@ -1,16 +1,11 @@
 {
   "name": "@zohoforms/n8n-nodes-zohoforms",
-  "version": "0.1.1",
-  "description": "",
+  "version": "0.1.2",
+  "description": "This is an n8n community node. It lets you use Zoho Forms in your n8n workflows",
   "license": "MIT",
-  "homepage": "",
-  "keywords": [
-    "n8n-community-node-package"
-  ],
-  "author": {
-    "name": "Zoho Forms",
-    "email": "integration@zohoforms.com"
-  },
+  "homepage": "https://www.zoho.com/forms/",
+  "keywords": ["n8n-community-node-package"],
+  "author": { "name": "Zoho Forms", "email": "integration@zohoforms.com" },
   "repository": {
     "type": "git",
     "url": "https://github.com/zohoforms/zoho_forms_n8n.git"
@@ -21,29 +16,25 @@
     "dev": "n8n-node dev",
     "lint": "n8n-node lint",
     "lint:fix": "n8n-node lint --fix",
-    "release": "n8n-node release"
+    "release": "n8n-node release",
+    "prepublishOnly": "n8n-node prerelease"
   },
-  "files": [
-    "dist"
-  ],
+  "files": ["dist"],
   "n8n": {
     "n8nNodesApiVersion": 1,
     "strict": true,
-    "credentials": [
-      "dist/credentials/ZohoFormsOAuth2Api.credentials.js"
-    ],
-    "nodes": [
-      "dist/nodes/ZohoForms/ZohoFormsTrigger.node.js"
-    ]
+    "credentials": ["dist/credentials/ZohoFormsOAuth2Api.credentials.js"],
+    "nodes": ["dist/nodes/Zohoforms/ZohoFormsTrigger.node.js"]
   },
   "devDependencies": {
     "@n8n/node-cli": "*",
     "eslint": "9.32.0",
     "prettier": "3.6.2",
     "release-it": "^19.0.4",
-    "typescript": "^5.9.2"
+    "typescript": "5.9.2"
   },
-  "peerDependencies": {
-    "n8n-workflow": "*"
-  }
+  "bugs": {
+      "url": "https://github.com/zohoforms/zoho_forms_n8n/issues"
+    },
+  "peerDependencies": { "n8n-workflow": "*" }
 }

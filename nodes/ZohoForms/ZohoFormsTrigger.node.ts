@@ -22,7 +22,7 @@ export class ZohoFormsTrigger implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'Zoho Forms Trigger',
 		name: 'zohoFormsTrigger',
-		icon: 'file:ZohoForms.png',
+		icon: 'file:ZohoForms.svg',
 		group: ['trigger'],
 		version: 1,
 		description: 'Starts the workflow when new record is added to a form',
@@ -47,7 +47,8 @@ export class ZohoFormsTrigger implements INodeType {
 				responseMode: 'onReceived',
 				path: 'webhook',
 			},
-		]
+		],
+		usableAsTool: true
 	};
 	methods = {
 		loadOptions: {
@@ -74,8 +75,10 @@ export class ZohoFormsTrigger implements INodeType {
 				const endpoint = 'api/resthooks';
                 const responseData = await zohoFormsApiRequest.call(this, 'GET', endpoint, {}, qs, headers);
 				
-                const existingWebhook = responseData.webhooks?.find(
-					(w: any) => w.webhook_url === webhookUrl
+				const existingWebhook = responseData.webhooks?.find(
+					(w: IDataObject) =>
+						typeof w.webhook_url === 'string' &&
+						w.webhook_url === webhookUrl
 				);
 				
 				if (existingWebhook) {
@@ -124,7 +127,7 @@ export class ZohoFormsTrigger implements INodeType {
                     try {
 						const endpoint = '/api/resthooks'
                         await zohoFormsApiRequest.call(this, 'DELETE', endpoint, {}, qs, headers);
-                    } catch (error) {
+                    } catch {
                         return false;
                     }
                         delete webhookData.webhookURI;

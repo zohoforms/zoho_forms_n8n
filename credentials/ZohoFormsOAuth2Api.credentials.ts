@@ -1,4 +1,4 @@
-import type { ICredentialType, INodeProperties } from 'n8n-workflow';
+import type {  ICredentialType, INodeProperties,Icon} from 'n8n-workflow';
 
 export class ZohoFormsOAuth2Api implements ICredentialType {
 	name = 'zohoFormsOAuth2Api';
@@ -6,7 +6,8 @@ export class ZohoFormsOAuth2Api implements ICredentialType {
 	extends = ['oAuth2Api'];
 
 	displayName = 'Zoho Forms OAuth2 API';
-
+	icon: Icon = 'file:icons/ZohoForms.svg';
+	
 	// Link to your community node's README
 	documentationUrl = 'https://github.com/org/-zohoforms?tab=readme-ov-file#credentials';
 

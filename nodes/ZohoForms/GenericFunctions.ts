@@ -50,7 +50,7 @@ export async function zohoFormsApiRequest(
 	if (!Object.keys(qs).length) delete options.qs;
 
 	try {
-		const responseData = await this.helpers.requestOAuth2.call(
+		const responseData = await this.helpers.httpRequestWithAuthentication.call(
 			this,
 			'zohoFormsOAuth2Api',
 			options
@@ -62,20 +62,7 @@ export async function zohoFormsApiRequest(
 
 		return responseData;
 	} catch (error) {
-		error = error as JsonObject;
-
-		const args = error
-			? {
-					message:
-						error?.error?.error?.[0]?.message ||
-						'The Zoho Forms API returned an error.',
-					description: JSON.stringify(
-						error?.error?.error?.[0]?.description
-					),
-			  }
-			: undefined;
-
-		throw new NodeApiError(this.getNode(), error as JsonObject, args);
+		throw new NodeApiError(this.getNode(), error as JsonObject);
 	}
 }
 
