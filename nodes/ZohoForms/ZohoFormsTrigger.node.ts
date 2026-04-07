@@ -16,7 +16,7 @@ import{
 import {
    triggerForm
 } from './descriptions';
-const integratedService = "MSPowerAutomate";
+const integratedService = "n8n";
 
 export class ZohoFormsTrigger implements INodeType {
 	description: INodeTypeDescription = {
@@ -102,7 +102,7 @@ export class ZohoFormsTrigger implements INodeType {
                 const endpoint = 'api/resthooks';
                 const responseData = await zohoFormsApiRequest.call(this, 'POST', endpoint, {}, qs, headers);
 
-                if (responseData === undefined || responseData?.notifyId === undefined) {
+                if (responseData === undefined || responseData?.webhook_id === undefined) {
                     return false;
                 }
                 webhookData.webhook_id = responseData.webhook_id;
@@ -112,12 +112,11 @@ export class ZohoFormsTrigger implements INodeType {
 
             async delete(this: IHookFunctions): Promise<boolean> {
                 const webhookData = this.getWorkflowStaticData('node');
-                const events = this.getNodeParameter('tiggerevents') as string[];
+                
 
                 const qs: IDataObject = {
                     formlinkname: webhookData.formlink_name,
-                    webhook_id: webhookData.webhook_id,
-                    name: events
+                    webhook_id: webhookData.webhook_id
                 }
 				const headers: IDataObject = {
 					"zf_service": integratedService
