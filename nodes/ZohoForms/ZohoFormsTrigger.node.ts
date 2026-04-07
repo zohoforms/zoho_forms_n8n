@@ -84,6 +84,7 @@ export class ZohoFormsTrigger implements INodeType {
 				if (existingWebhook) {
 					webhookData.webhookURI = existingWebhook.webhook_url;
 					webhookData.webhook_id = existingWebhook.webhook_unique_id;
+					webhookData.formlink_name = formlinkname;
 					return true;
 				}
                     return false;
@@ -124,7 +125,7 @@ export class ZohoFormsTrigger implements INodeType {
 
                 if (webhookData.webhookURI !== undefined) {
                     try {
-						const endpoint = '/api/resthooks'
+						const endpoint = 'api/resthooks'
                         await zohoFormsApiRequest.call(this, 'DELETE', endpoint, {}, qs, headers);
                     } catch {
                         return false;
