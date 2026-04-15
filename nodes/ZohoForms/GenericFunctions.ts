@@ -35,7 +35,8 @@ export async function zohoFormsApiRequest(
 	const options: IHttpRequestOptions = {
 		headers: {
 			...headers,
-			"User-Agent":"n8n-zohoforms"
+			"User-Agent":"n8n-zohoforms",
+			"Accept":"application/json"
 		},
 		body: {
 			data: [body],

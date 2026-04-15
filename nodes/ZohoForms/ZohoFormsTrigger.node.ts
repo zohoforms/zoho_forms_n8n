@@ -8,6 +8,7 @@ import type {
 	IWebhookResponseData,
 } from 'n8n-workflow';
 
+import { NodeConnectionTypes } from 'n8n-workflow';
 import{
 	zohoFormsApiRequest,
 	getPicklistFormOptions
@@ -33,7 +34,7 @@ export class ZohoFormsTrigger implements INodeType {
 			...triggerForm,
 		],
 		inputs: [],
-		outputs: ["main"],
+		outputs: [NodeConnectionTypes.Main],
 		credentials: [
 			{
 				name: 'zohoFormsOAuth2Api',
@@ -113,25 +114,24 @@ export class ZohoFormsTrigger implements INodeType {
 
             async delete(this: IHookFunctions): Promise<boolean> {
                 const webhookData = this.getWorkflowStaticData('node');
-                
 
-                const qs: IDataObject = {
-                    formlinkname: webhookData.formlink_name,
-                    webhook_id: webhookData.webhook_id
+                if (webhookData.webhook_id !== undefined) {
+                    const qs: IDataObject = {
+						formlinkname: webhookData.formlink_name,
+						webhook_id: webhookData.webhook_id
+					}
+					const headers: IDataObject = {
+						"zf_service": integratedService
+					}
+					const endpoint = 'api/resthooks'
+					const responseData = await zohoFormsApiRequest.call(this, 'DELETE', endpoint, {}, qs, headers);
+					if (responseData === undefined || responseData?.status !== 'success') {
+						return false;
+					}
+					delete webhookData.webhookURI;
+					delete webhookData.webhook_id;
+					delete webhookData.formlink_name;
                 }
-				const headers: IDataObject = {
-					"zf_service": integratedService
-				}
-
-                if (webhookData.webhookURI !== undefined) {
-                    try {
-						const endpoint = 'api/resthooks'
-                        await zohoFormsApiRequest.call(this, 'DELETE', endpoint, {}, qs, headers);
-                    } catch {
-                        return false;
-                    }
-                        delete webhookData.webhookURI;
-                    }
                 return true;
             },
         },
